@@ -1,10 +1,9 @@
-# api/views.py
-from rest_framework import viewsets
-from .models import Course
-from .serializers import CourseSerializer
 from django.shortcuts import render
 
-class CourseViewSet(viewsets.ModelViewSet):
-    queryset = Course.objects.all()
-    serializer_class = CourseSerializer
-    
+# Create your views here.
+from rest_framework.response import Response
+from rest_framework.decorators import api_view
+
+@api_view(["GET"])
+def hello(request):
+    return Response({"message": "Hello from Django!"})
